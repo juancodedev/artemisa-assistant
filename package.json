@@ -10,19 +10,20 @@
     "start": "tsx src/bot/index.ts",
     "test": "node --import tsx --test tests/*.test.ts",
     "test:edge": "deno test --allow-env --allow-read --no-lock supabase/functions/_shared/phase1.test.ts",
-    "deploy:webhook": "supabase functions deploy webhook --no-verify-jwt",
-    "deploy:send-message": "supabase functions deploy send-message --no-verify-jwt",
-    "db:migrate": "supabase db push"
+    "deploy:webhook": "supabase functions deploy webhook --no-verify-jwt --import-map supabase/functions/deno.json",
+    "deploy:send-message": "supabase functions deploy send-message --no-verify-jwt --import-map supabase/functions/deno.json",
+    "db:migrate": "supabase db push --remote"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.21.0",
     "@anthropic-ai/sdk": "^0.18.0",
+    "@supabase/supabase-js": "^2.21.0",
     "express": "^4.22.3"
   },
   "devDependencies": {
-    "typescript": "^5.3.3",
-    "tsx": "^4.7.0",
     "@types/express": "^4.17.21",
-    "@types/node": "^20.11.0"
+    "@types/node": "^20.11.0",
+    "supabase": "^3.6.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
   }
 }
