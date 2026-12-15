@@ -9,7 +9,7 @@
 | Compatibilidad local | Node.js 22 y TypeScript en `src/` | Desarrollo y pruebas del árbol local |
 | IA | API de Anthropic/Claude Haiku 4.5 | Fallback para consultas administrativas no resueltas localmente |
 | Datos | Supabase Postgres | Perfil, conversaciones e idempotencia |
-| Agendamiento | Cal.com | Reserva fuera del bot, solo ante solicitud explícita |
+| Agendamiento | Google Calendar (Agenda de citas) | Reserva fuera del bot, solo ante solicitud explícita |
 | Base de conocimiento | Tabla `psicologos` | Datos estructurados; no RAG ni base de datos vectorial |
 
 ## Reparto de responsabilidades

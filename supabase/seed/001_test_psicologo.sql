@@ -13,16 +13,16 @@ insert into public.psicologos (
   link_calcom,
   horarios
 ) values (
-  'Dra. María López',
+  'Ps. Sofía Martínez',
   '+5491123456789',
   '1365377426656451',
-  'Presencial y virtual',
-  'Consultorio Demo — Av. Siempre Viva 742, Santiago',
-  '$35.000 CLP por sesión de 50 minutos',
-  'Sesión individual de 50 minutos',
-  '{"Plan Demo A", "Plan Demo B"}',
-  'https://cal.com/juancode-dev/dr-maria-lopez',
-  'Lunes a viernes de 09:00 a 18:00, hora de Chile.'
+  'Online (Google Meet) y Presencial',
+  'Av. Providencia 1234, Of. 405, Providencia, Santiago',
+  '$35.000 CLP por sesión de 50 minutos (boleta reembolsable en Isapre)',
+  'Sesión psicológica individual (50 min)',
+  ARRAY['Particular (Reembolso Isapre)'],
+  'https://calendar.app.google/PPQRpj5U1ugJ4c8EA',
+  'Lunes a viernes de 09:00 a 18:00 hrs.'
 )
 on conflict (numero_whatsapp) do update
 set

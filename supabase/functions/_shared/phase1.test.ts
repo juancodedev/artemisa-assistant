@@ -72,7 +72,7 @@ const profile: Psicologo = {
   precio: '$15.000 ARS',
   tipo_de_cita: 'Sesión individual',
   sistemas_de_salud: ['OSDE'],
-  link_calcom: 'https://cal.com/example/profile',
+  link_calcom: 'https://calendar.app.google/PPQRpj5U1ugJ4c8EA',
   horarios: null,
 };
 
@@ -848,8 +848,12 @@ Deno.test('uses bounded Claude request options, all text blocks, and strips gene
         return {
           content: [
             { type: 'text', text: 'El precio es ' },
-            { type: 'text', text: 'https://cal.com/example/profile' },
-            { type: 'text', text: 'www.cal.com/example/profile' },
+            { type: 'text', text: 'https://calendar.app.google/PPQRpj5U1ugJ4c8EA ' },
+            { type: 'text', text: 'www.calendar.app.google/example ' },
+            { type: 'text', text: 'calendar.app.google/example ' },
+            { type: 'text', text: 'https://calendar.google.com/calendar/appointments/schedules/demo ' },
+            { type: 'text', text: 'calendar.google.com/calendar/appointments/schedules/demo ' },
+            { type: 'text', text: 'https://cal.com/example/profile ' },
             { type: 'text', text: 'cal.com/example/profile' },
           ],
         };
@@ -867,8 +871,10 @@ Deno.test('uses bounded Claude request options, all text blocks, and strips gene
   assert.equal(capturedOptions?.maxRetries, 1);
   assert.equal(capturedMessages.length, 2);
   assert.equal(result.contenido.includes(profile.link_calcom), false);
-  assert.equal(result.contenido.includes('www.cal.com'), false);
-  assert.equal(result.contenido.includes('cal.com/'), false);
+  assert.equal(result.contenido.includes('www.calendar.app.google'), false);
+  assert.equal(result.contenido.includes('calendar.app.google'), false);
+  assert.equal(result.contenido.includes('calendar.google.com'), false);
+  assert.equal(result.contenido.includes('cal.com'), false);
   assert.equal(result.link_calcom, undefined);
 
   setAnthropicClientForTests({
@@ -912,6 +918,8 @@ Deno.test('prioritizes crisis signals over scheduling and never calls Claude', a
     assert.ok(result.contenido.includes('confidencialmente'));
     assert.ok(result.contenido.includes('24 horas'));
     assert.ok(result.contenido.includes('no reemplaza la atención profesional'));
+    assert.equal(result.contenido.includes('calendar.app.google'), false);
+    assert.equal(result.contenido.includes('calendar.google.com'), false);
     assert.equal(result.contenido.includes('cal.com'), false);
     assert.equal(result.contenido.includes('contactará'), false);
   }
@@ -1431,7 +1439,7 @@ Deno.test('answers listing questions for a non-consented sender and asks for con
   const cases: Array<{ body: string; expected: string[] }> = [
     { body: '¿Cuál es el precio?', expected: [profile.precio] },
     { body: '¿Dónde queda el consultorio?', expected: [profile.direccion] },
-    { body: 'quiero agendar una cita', expected: [profile.link_calcom] },
+    { body: 'quiero agendar una cita', expected: [profile.link_calcom, 'Google Calendar'] },
   ];
 
   for (const [index, testCase] of cases.entries()) {
@@ -1990,7 +1998,10 @@ Deno.test('keeps routeMessage precedence and serves the greeting for an empty me
 
   // And the extracted deterministic branch still orders scheduling before clinical
   // before quick admin, which is the order routeMessage delegates to it in.
-  assert.equal(routeDeterministicMessage('quiero agendar una cita', profile)?.tipo, 'programacion');
+  const schedulingAnswer = routeDeterministicMessage('quiero agendar una cita', profile);
+  assert.equal(schedulingAnswer?.tipo, 'programacion');
+  assert.ok(schedulingAnswer?.contenido.includes('Google Calendar'));
+  assert.ok(schedulingAnswer?.contenido.includes(profile.link_calcom));
   assert.equal(routeDeterministicMessage('me siento mal', profile)?.tipo, 'clinica');
   assert.equal(routeDeterministicMessage('¿cuánto sale?', profile)?.tipo, 'administrativa');
   // No deterministic match yields null, which is the signal that only Claude can answer,

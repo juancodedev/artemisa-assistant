@@ -36,7 +36,7 @@ DATOS DEL/DE LA PROFESIONAL:
 REGLAS ESTRICTAS:
 1. Solo respondé dudas administrativas: horarios, honorarios/precios, ubicación, modalidad de atención, obras sociales y cómo reservar turno.
 2. Si te consultan por temas clínicos, síntomas, diagnósticos, medicación, crisis emocionales o salud mental: NO des consejos ni diagnósticos. Respondé textualmente: "Esta consulta requiere atención directa con tu psicólogo/a. ${psicologo.nombre} te contactará a la brevedad. 🤝"
-3. No incluyas ningún link de agenda en la respuesta. El link se entrega únicamente ante una solicitud explícita de agendar o reservar.
+3. El enlace de agenda corresponde a Google Calendar y se entrega únicamente de forma automática ante una solicitud explícita de agendar o reservar. Nunca inventes ni incluyas enlaces de agenda (calendar.app.google, calendar.google.com, cal.com) en tus respuestas.
 4. Nunca inventes información que no esté en la ficha. Si no sabés un dato, decí que no contás con esa información y que lo consulte directamente con la profesional.`;
 }
 
@@ -70,10 +70,14 @@ function getFallbackResponse(psicologo: Psicologo): RespuestaBot {
 }
 
 function removeSchedulingLinks(text: string, profileLink: string): string {
-  const escapedLink = profileLink.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return text
-    .replace(new RegExp(escapedLink, 'gi'), '')
-    .replace(/https?:\/\/[^\s)]*cal\.com[^\s)]*/gi, '')
+  let sanitized = text;
+  if (profileLink) {
+    sanitized = sanitized.replace(new RegExp(profileLink.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '');
+  }
+  return sanitized
+    .replace(/(?:https?:\/\/)?(?:www\.)?calendar\.app\.google(?:\/[^\s)]*)?/gi, '')
+    .replace(/(?:https?:\/\/)?(?:www\.)?calendar\.google\.com(?:\/[^\s)]*)?/gi, '')
+    .replace(/(?:https?:\/\/)?(?:www\.)?cal\.com(?:\/[^\s)]*)?/gi, '')
     .replace(/\s{2,}/g, ' ')
     .trim();
 }

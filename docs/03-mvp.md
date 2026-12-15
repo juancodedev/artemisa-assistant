@@ -11,7 +11,7 @@ El MVP actual es un bot de WhatsApp de texto para un solo psicólogo demo. No in
 | Parsing de múltiples mensajes y status events | Implementada |
 | Perfil demo único | Implementada |
 | Respuestas administrativas desde `psicologos` | Implementada |
-| Agendamiento explícito con Cal.com | Implementada |
+| Agendamiento explícito con Google Calendar (Agenda de citas) | Implementada |
 | Rechazo de consultas clínicas | Implementado |
 | Prioridad de crisis y recursos aprobados | Implementada |
 | Historial de conversación | Implementado, limitado a 20 mensajes para IA |
@@ -23,7 +23,7 @@ El MVP actual es un bot de WhatsApp de texto para un solo psicólogo demo. No in
 - [x] Un perfil ficticio de demostración disponible desde `supabase/seed/001_test_psicologo.sql`.
 - [x] Webhook productivo en Supabase Edge Functions con validación HMAC.
 - [x] Respuestas administrativas locales y fallback de Claude.
-- [x] Link de Cal.com solo ante una solicitud explícita.
+- [x] Link de Google Calendar (Agenda de citas) solo ante una solicitud explícita.
 - [x] Crisis antes de cualquier otra ruta, sin llamada a Claude.
 - [x] Persistencia redactada para crisis.
 - [x] Idempotencia y estado de entrega incierta registrados en Supabase.

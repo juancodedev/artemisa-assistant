@@ -11,7 +11,7 @@ Bot de WhatsApp que actúa como secretaria virtual de un psicólogo independient
 | Runtime de producción | Supabase Edge Functions sobre Deno |
 | Compatibilidad local | Árbol Node/TypeScript en `src/` |
 | IA | Respuestas administrativas locales y fallback de Anthropic/Claude |
-| Agendamiento | Link de Cal.com únicamente ante una solicitud explícita |
+| Agendamiento | Link de Google Calendar (Agenda de citas) únicamente ante una solicitud explícita |
 | Próxima fase | Google Auth, dashboard, editor de perfil y propiedad por usuario |
 
 ## Inicio rápido
@@ -100,16 +100,16 @@ Los siguientes datos son **ficticios y solo de demostración**:
 
 | Campo | Valor |
 |---|---|
-| Nombre | Dra. María López |
+| Nombre | Ps. Sofía Martínez |
 | WhatsApp | `+5491123456789` |
 | `meta_phone_number_id` | `1365377426656451` |
-| Modalidad | Presencial y virtual |
-| Dirección | Consultorio Demo — Av. Siempre Viva 742, Santiago |
-| Precio | $35.000 CLP por sesión de 50 minutos |
-| Tipo de sesión | Sesión individual de 50 minutos |
-| Sistemas de salud | Plan Demo A; Plan Demo B |
-| Horarios | Lunes a viernes de 09:00 a 18:00, hora de Chile. |
-| Agendamiento | `https://cal.com/juancode-dev/dr-maria-lopez` |
+| Modalidad | Online (Google Meet) y Presencial |
+| Dirección | Av. Providencia 1234, Of. 405, Providencia, Santiago |
+| Precio | $35.000 CLP por sesión de 50 minutos (boleta reembolsable en Isapre) |
+| Tipo de sesión | Sesión psicológica individual (50 min) |
+| Sistemas de salud | Particular (Reembolso Isapre) |
+| Horarios | Lunes a viernes de 09:00 a 18:00 hrs. |
+| Agendamiento | `https://calendar.app.google/PPQRpj5U1ugJ4c8EA` |
 
 La fuente activa es `supabase/seed/001_test_psicologo.sql`. `supabase/migrations/003_seed_test_psicologo.sql` conserva datos históricos ya aplicados y no es el seed operativo de Supabase CLI.
 

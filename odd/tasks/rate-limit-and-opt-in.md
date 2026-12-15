@@ -134,7 +134,7 @@ constants so they can be retuned without touching logic.
 ## Acceptance criteria
 
 - A non-consented sender reaches no Claude call and writes no history.
-- A non-consented sender still receives price, schedule, address, and the Cal.com
+- A non-consented sender still receives price, schedule, address, and the Google Calendar
   link, plus an explicit consent request.
 - A crisis signal from a non-consented, rate-limited sender still receives the crisis
   response.

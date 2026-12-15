@@ -17,7 +17,7 @@ La migración 004 es parte del esquema efectivo: deja RLS habilitado, revoca los
 | `precio` | `text not null` | Texto de honorarios |
 | `tipo_de_cita` | `text not null` | Tipo de sesión |
 | `sistemas_de_salud` | `text[] not null` | Sistemas aceptados |
-| `link_calcom` | `text not null` | Link de agenda |
+| `link_calcom` | `text not null` | Link de Agenda de citas de Google Calendar (conserva el nombre `link_calcom` por compatibilidad de Fase 1) |
 | `horarios` | `text null` | Disponibilidad en texto |
 | `created_at` | `timestamptz` | Fecha de creación |
 | `updated_at` | `timestamptz` | Fecha de última actualización |

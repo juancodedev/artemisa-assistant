@@ -37,7 +37,7 @@ export async function routeMessage(
   if (isSchedulingRequest(cleanMessage)) {
     return {
       tipo: 'programacion',
-      contenido: `Para agendar tu cita con ${psicologo.nombre}, podés elegir el día y horario que mejor te quede acá: ${psicologo.link_calcom}`,
+      contenido: `Puedes revisar los horarios disponibles de ${psicologo.nombre} y reservar tu sesión directamente en su agenda de Google Calendar acá: ${psicologo.link_calcom}`,
       link_calcom: psicologo.link_calcom,
     };
   }

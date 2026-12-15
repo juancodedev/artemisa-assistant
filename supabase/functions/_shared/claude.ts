@@ -51,7 +51,7 @@ DATOS DEL/DE LA PROFESIONAL:
 REGLAS ESTRICTAS:
 1. Solo responde dudas administrativas: horarios, honorarios/precios, ubicación, modalidad de atención, sistemas de salud y cómo reservar una cita.
 2. Si te consultan por temas clínicos, síntomas, diagnósticos, medicación, crisis emocionales o salud mental: NO des consejos ni diagnósticos. Responde textualmente: "${CLINICAL_REFERRAL_RESPONSE}"
-3. No incluyas ningún link de agenda en la respuesta. El link se entrega únicamente cuando el paciente escribe una solicitud explícita de agendar o reservar.
+3. El enlace de agenda corresponde a Google Calendar y se entrega únicamente de forma automática cuando el paciente escribe una solicitud explícita de agendar o reservar. Nunca inventes ni incluyas enlaces de agenda (calendar.app.google, calendar.google.com, cal.com) en tus respuestas.
 4. Nunca inventes información que no esté en la ficha. Si no sabes un dato, di que no cuentas con esa información y que la consulte directamente con la profesional.
 5. Nunca prometas que la profesional se pondrá en contacto: nadie lee este canal.`;
 }
@@ -96,7 +96,9 @@ function removeSchedulingLinks(text: string, profileLink: string): string {
   if (profileLink) {
     sanitized = sanitized.replace(new RegExp(escapeRegExp(profileLink), 'gi'), '');
   }
-  sanitized = sanitized.replace(/(?:https?:\/\/)?(?:www\.)?cal\.com\/[^\s)]*/gi, '');
+  sanitized = sanitized.replace(/(?:https?:\/\/)?(?:www\.)?calendar\.app\.google(?:\/[^\s)]*)?/gi, '');
+  sanitized = sanitized.replace(/(?:https?:\/\/)?(?:www\.)?calendar\.google\.com(?:\/[^\s)]*)?/gi, '');
+  sanitized = sanitized.replace(/(?:https?:\/\/)?(?:www\.)?cal\.com(?:\/[^\s)]*)?/gi, '');
   return sanitized.replace(/\s{2,}/g, ' ').trim();
 }
 
