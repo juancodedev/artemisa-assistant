@@ -1,12 +1,12 @@
 // src/bot/handlers/scheduling.ts
-// Scheduling handler - provides Cal.com link when patient explicitly asks to schedule
+// Scheduling handler - provides Google Calendar scheduling link when patient explicitly asks to schedule
 
 import { Psicologo } from '../../types';
 import { isSchedulingRequest } from '../../utils/validation';
 
 /**
  * Handle scheduling requests.
- * Returns the Cal.com link ONLY when explicitly asked.
+ * Returns the Google Calendar scheduling link ONLY when explicitly asked.
  * Never offers proactively.
  */
 export function handleScheduling(message: string, psicologo: Psicologo): string | null {
@@ -15,7 +15,7 @@ export function handleScheduling(message: string, psicologo: Psicologo): string 
   const wantsToSchedule = isSchedulingRequest(lowerMsg);
 
   if (wantsToSchedule) {
-    return `Para agendar tu cita con ${psicologo.nombre}, usá este link: ${psicologo.link_calcom}`;
+    return `Puedes revisar los horarios disponibles de ${psicologo.nombre} y reservar tu sesión directamente en su agenda de Google Calendar acá: ${psicologo.link_calcom}`;
   }
 
   return null;

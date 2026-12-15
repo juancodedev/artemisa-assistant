@@ -85,7 +85,7 @@ export function isClinicalQuestion(message: string): boolean {
 export function isSchedulingRequest(message: string): boolean {
   const schedulingKeywords = [
     'agendar', 'reservar', 'sacar turno', 'pedir turno', 'un turno',
-    'link de agenda', 'link para agendar', 'link cal', 'cal.com',
+    'link de agenda', 'link para agendar', 'link de google calendar', 'calendar.app.google', 'calendar.google.com',
     'agendar cita', 'reservar cita', 'agendarme', 'sacar una cita', 'quiero una cita'
   ];
   const lowerMsg = message.toLowerCase();

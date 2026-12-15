@@ -43,13 +43,13 @@ crisis
 - Se procesa antes de todas las demás rutas y nunca llama a Claude.
 - Entrega `*4141` y Salud Responde `600 360 7777`, opción 2.
 - Indica que se requiere atención profesional.
-- No contiene Cal.com ni `133` y no promete notificación al psicólogo.
+- No contiene enlaces de agenda (`calendar.app.google`, `calendar.google.com`, `cal.com`) ni `133` y no promete notificación al psicólogo.
 - Persiste un marcador redactado, no el texto original.
 - Usa detección heurística por palabras clave.
 
 ### Agenda explícita
 
-La solicitud se resuelve localmente y devuelve el `link_calcom` del perfil. Claude no debe introducir el link en otros flujos; el postprocesamiento también elimina links de Cal.com de respuestas generadas que no correspondan a agenda.
+La solicitud se resuelve localmente y devuelve el campo `link_calcom` del perfil (la columna en BD conserva el nombre `link_calcom` por compatibilidad de Fase 1, pero almacena el link de Agenda de citas de Google Calendar). Claude no debe introducir el link en otros flujos; el postprocesamiento también elimina enlaces de `calendar.app.google`, `calendar.google.com` y `cal.com` de respuestas generadas que no correspondan a agenda.
 
 ### Consulta clínica
 

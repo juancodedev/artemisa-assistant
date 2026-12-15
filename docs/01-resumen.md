@@ -29,7 +29,7 @@ Las señales de crisis tienen prioridad absoluta, no llaman a Claude, entregan �
 - Supabase Edge Functions como runtime de producción.
 - Historial acotado a 20 mensajes por interacción con Claude.
 - Idempotencia persistente por `wamid`.
-- Link de Cal.com solo ante una solicitud explícita.
+- Link de Google Calendar (Agenda de citas) solo ante una solicitud explícita.
 - Pruebas y typecheck de Node y Deno incorporados a CI.
 
 ## Fuera de alcance actual

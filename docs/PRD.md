@@ -32,7 +32,7 @@ Criterio de producto:
 2. Validar el webhook de Meta y procesar status events sin respuestas no deseadas del bot.
 3. Resolver el perfil demo y conservar contexto acotado.
 4. Responder precio, horarios, dirección, modalidad y sistemas de salud desde datos estructurados.
-5. Entregar Cal.com solo ante una solicitud explícita de reserva.
+5. Entregar el link de Google Calendar solo ante una solicitud explícita de reserva.
 6. Rechazar preguntas clínicas y dirigir a atención profesional.
 7. Priorizar señales de crisis y entregar únicamente los recursos aprobados.
 8. Evitar respuestas duplicadas mediante `wamid` y registrar el resultado de procesamiento.
@@ -47,7 +47,7 @@ Criterio de producto:
 | F4 | Routing por crisis, agenda, clínica, administración y Claude | Implementado |
 | F5 | Solo texto | Implementado |
 | F6 | Contexto de hasta 20 mensajes | Implementado |
-| F7 | Cal.com solo ante solicitud explícita | Implementado |
+| F7 | Link de Google Calendar solo ante solicitud explícita | Implementado |
 | F8 | Recursos de crisis aprobados y Claude omitido | Implementado |
 | F9 | Persistencia redactada de crisis | Implementado |
 | F10 | Idempotencia por `wamid` y estado de entrega incierta | Implementado |
@@ -79,7 +79,7 @@ El runtime productivo es `supabase/functions/`. `src/` es un árbol Node/local d
 | Supabase Edge Functions + Deno | Implementado |
 | Node/TypeScript local | Compatibilidad y CI |
 | Anthropic/Claude Haiku 4.5 | Fallback configurado por entorno |
-| Cal.com | Link externo para agenda explícita |
+| Google Calendar | Link externo para agenda explícita |
 | Google Auth / dashboard | Fase 2 |
 
 ## 8. Base de datos y seguridad

@@ -106,13 +106,13 @@ La configuración de Supabase mantiene `verify_jwt = false` porque el webhook va
 2. Completar el challenge GET con el token configurado.
 3. Enviar un texto desde un número de prueba al número de WhatsApp demo.
 4. Verificar la respuesta administrativa, la persistencia en `conversaciones` y el estado final en `mensajes_procesados`.
-5. Probar una solicitud explícita de agenda y verificar que entrega el link de Cal.com.
+5. Probar una solicitud explícita de agenda y verificar que entrega el link de Google Calendar.
 6. Probar una consulta clínica y verificar que no se responde clínicamente.
 7. Probar una señal de crisis y verificar los dos recursos aprobados.
 
 ## Comportamiento de crisis
 
-La ruta de crisis se ejecuta antes de agenda, clínica, administración local y Claude. No llama a Claude, no incluye Cal.com ni `133`, y no promete que se notificará al psicólogo. El texto original no se persiste: se guarda un marcador redactado. La respuesta exacta está en el código y las pruebas, no en esta runbook.
+La ruta de crisis se ejecuta antes de agenda, clínica, administración local y Claude. No llama a Claude, no incluye link de agenda ni `133`, y no promete que se notificará al psicólogo. El texto original no se persiste: se guarda un marcador redactado. La respuesta exacta está en el código y las pruebas, no en esta runbook.
 
 ## Límites conocidos
 

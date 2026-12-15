@@ -14,7 +14,7 @@ import {
 } from '../src/utils/validation';
 
 import { routeMessage } from '../src/bot/router';
-import { setAnthropicClientForTests } from '../src/bot/claude';
+import { generateResponse, setAnthropicClientForTests } from '../src/bot/claude';
 import { parseWebhookPayload, verifyWebhookChallenge } from '../src/services/whatsapp';
 import { Psicologo } from '../src/types';
 
@@ -27,7 +27,7 @@ const mockPsicologo: Psicologo = {
   precio: '$15.000 ARS por sesión',
   tipo_de_cita: 'Sesión individual de 50 minutos',
   sistemas_de_salud: ['OSDE', 'Swiss Medical', 'Galeno'],
-  link_calcom: 'https://cal.com/juancode-dev/dr-maria-lopez',
+  link_calcom: 'https://calendar.app.google/PPQRpj5U1ugJ4c8EA',
   created_at: new Date().toISOString(),
   updated_at: new Date().toISOString(),
 };
@@ -83,7 +83,9 @@ describe('Validation Utils', () => {
     // Explicit scheduling
     assert.equal(isSchedulingRequest('Hola, quiero agendar una cita'), true);
     assert.equal(isSchedulingRequest('Quiero sacar turno por favor'), true);
-    assert.equal(isSchedulingRequest('Pasame el link de cal.com'), true);
+    assert.equal(isSchedulingRequest('Pasame el link de calendar.app.google'), true);
+    assert.equal(isSchedulingRequest('Pasame el link de calendar.google.com'), true);
+    assert.equal(isSchedulingRequest('Me pasas el link de Google Calendar'), true);
 
     // Administrative hours question should NOT trigger scheduling directly
     assert.equal(isSchedulingRequest('¿Cuáles son los horarios de atención?'), false);
@@ -97,10 +99,35 @@ describe('Validation Utils', () => {
 });
 
 describe('Bot Router & Fast-Path Responses', () => {
-  it('routes explicit scheduling requests directly to Cal.com link', async () => {
+  it('routes explicit scheduling requests directly to Google Calendar link', async () => {
     const res = await routeMessage('Quiero agendar un turno para la semana que viene', mockPsicologo);
     assert.equal(res.tipo, 'programacion');
+    assert.ok(res.contenido.includes('Google Calendar'));
     assert.ok(res.contenido.includes(mockPsicologo.link_calcom));
+  });
+
+  it('strips Google Calendar and legacy Cal.com scheduling links from non-scheduling answers', async () => {
+    setAnthropicClientForTests({
+      messages: {
+        create: async () => ({
+          content: [{
+            type: 'text',
+            text: 'El precio de la consulta es $15.000. Reservá tu turno acá: https://calendar.app.google/PPQRpj5U1ugJ4c8EA o https://calendar.google.com/calendar/appointments/schedules/demo o https://cal.com/demo'
+          }],
+        }),
+      },
+    } as unknown as Anthropic);
+
+    try {
+      const res = await generateResponse('¿Cuánto cuesta la consulta?', mockPsicologo);
+      assert.equal(res.tipo, 'administrativa');
+      assert.equal(res.contenido.includes('calendar.app.google'), false);
+      assert.equal(res.contenido.includes('calendar.google.com'), false);
+      assert.equal(res.contenido.includes('cal.com'), false);
+      assert.equal(res.link_calcom, undefined);
+    } finally {
+      setAnthropicClientForTests(null);
+    }
   });
 
   it('prioritizes crisis responses over scheduling and does not call Claude', async () => {
@@ -125,6 +152,8 @@ describe('Bot Router & Fast-Path Responses', () => {
         assert.ok(res.contenido.includes('confidencialmente'));
         assert.ok(res.contenido.includes('24 horas'));
         assert.ok(res.contenido.includes('no reemplaza la atención profesional'));
+        assert.equal(res.contenido.includes('calendar.app.google'), false);
+        assert.equal(res.contenido.includes('calendar.google.com'), false);
         assert.equal(res.contenido.includes('cal.com'), false);
         assert.equal(res.contenido.includes('contactará'), false);
       }

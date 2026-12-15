@@ -37,6 +37,6 @@ export type TipoConsulta = 'administrativa' | 'clinica' | 'programacion' | 'cris
 export interface RespuestaBot {
   tipo: TipoConsulta;
   contenido: string;
-  // Solo para programación: el link de Cal.com
+  // Solo para programación: el link de agenda
   link_calcom?: string;
 }

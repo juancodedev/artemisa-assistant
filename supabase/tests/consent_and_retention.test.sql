@@ -9,7 +9,7 @@ begin;
 
 -- Fixtures. The policies are published in the past so the checks never depend on now().
 insert into public.psicologos (id, nombre, numero_whatsapp, modalidad, direccion, precio, tipo_de_cita, link_calcom)
-values ('00000000-0000-0000-0000-0000000000a1', 'Test', '+56900000001', 'Online', 'Calle 1', '$1', 'Sesión', 'https://cal.com/test');
+values ('00000000-0000-0000-0000-0000000000a1', 'Test', '+56900000001', 'Online', 'Calle 1', '$1', 'Sesión', 'https://calendar.app.google/PPQRpj5U1ugJ4c8EA');
 
 insert into public.consent_policies (version, texto, politica_url, vigente_desde)
 values ('test-v1', 'Texto v1. Responde ACEPTO. Escribe BAJA o ELIMINAR.', 'https://example.test/v1', now() - interval '2 days');
@@ -185,7 +185,7 @@ reset role;
 
 -- 008: ELIMINAR erases the sender's data for this psychologist only, keeps the log.
 insert into public.psicologos (id, nombre, numero_whatsapp, modalidad, direccion, precio, tipo_de_cita, link_calcom)
-values ('00000000-0000-0000-0000-0000000000a2', 'Otro', '+56900000002', 'Online', 'Calle 2', '$2', 'Sesión', 'https://cal.com/otro');
+values ('00000000-0000-0000-0000-0000000000a2', 'Otro', '+56900000002', 'Online', 'Calle 2', '$2', 'Sesión', 'https://calendar.app.google/otro');
 
 insert into public.conversaciones (psicologo_id, numero_paciente, historial)
 values ('00000000-0000-0000-0000-0000000000a1', '+555', '[]'::jsonb),
